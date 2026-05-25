@@ -1,0 +1,20 @@
+create table if not exists prompt_templates (
+  id char(36) primary key,
+  title varchar(120) not null,
+  category varchar(80) not null,
+  style_label varchar(80) not null,
+  tags json not null,
+  prompt text not null,
+  cover_storage_path varchar(1024) not null,
+  cover_mime_type varchar(120) not null,
+  sort_order int not null default 0,
+  is_published boolean not null default false,
+  created_by_admin_id char(36),
+  updated_by_admin_id char(36),
+  created_at datetime(3) not null default current_timestamp(3),
+  updated_at datetime(3) not null default current_timestamp(3) on update current_timestamp(3),
+  constraint prompt_templates_created_admin_fk foreign key (created_by_admin_id) references profiles(id) on delete set null,
+  constraint prompt_templates_updated_admin_fk foreign key (updated_by_admin_id) references profiles(id) on delete set null,
+  index prompt_templates_published_sort_idx (is_published, sort_order, created_at),
+  index prompt_templates_category_idx (category)
+) engine=InnoDB default charset=utf8mb4 collate=utf8mb4_unicode_ci;

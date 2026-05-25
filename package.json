@@ -1,0 +1,43 @@
+{
+  "name": "auraart",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/service-runner.mjs user dev --port 3000",
+    "dev:user": "node scripts/service-runner.mjs user dev --port 3000",
+    "dev:admin": "node scripts/service-runner.mjs admin dev --port 3001",
+    "build": "npm run build:user && npm run build:admin",
+    "build:user": "node scripts/service-runner.mjs user build",
+    "build:admin": "node scripts/service-runner.mjs admin build",
+    "start": "node scripts/service-runner.mjs user start --port 3000",
+    "start:user": "node scripts/service-runner.mjs user start --port 3000",
+    "start:admin": "node scripts/service-runner.mjs admin start --port 3001",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "lucide-react": "^0.561.0",
+    "mysql2": "^3.22.3",
+    "next": "^16.0.10",
+    "openai": "^6.10.0",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "sharp": "^0.34.5",
+    "zod": "^4.2.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.57.0",
+    "@types/node": "^25.0.2",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.1.2",
+    "eslint": "^9.39.2",
+    "eslint-config-next": "^16.0.10",
+    "jsdom": "^27.3.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.16"
+  }
+}

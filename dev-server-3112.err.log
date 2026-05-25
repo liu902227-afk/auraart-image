@@ -1,0 +1,92 @@
+⨯ Error: Unknown column 'model_type' in 'field list'
+    at g (D:\code\projects2\image-art\.next\server\chunks\ssr\[root-of-the-server]__111rgey._.js:5:431)
+    at s (D:\code\projects2\image-art\.next\server\chunks\ssr\[root-of-the-server]__03n1gbd._.js:17:3355) {
+  code: 'ER_BAD_FIELD_ERROR',
+  errno: 1054,
+  sqlState: '42S22',
+  sqlMessage: "Unknown column 'model_type' in 'field list'",
+  sql: 'select id, display_name, api_model_name, model_type, price_cents, pricing, edit_pricing, defaults, is_enabled, created_at\n' +
+    '     from generation_models where is_enabled = true\n' +
+    '     order by created_at asc',
+  digest: '705507836'
+}
+⨯ Error: Unknown column 'model_type' in 'field list'
+    at g (D:\code\projects2\image-art\.next\server\chunks\ssr\[root-of-the-server]__111rgey._.js:5:431)
+    at s (D:\code\projects2\image-art\.next\server\chunks\ssr\[root-of-the-server]__03n1gbd._.js:17:3355) {
+  code: 'ER_BAD_FIELD_ERROR',
+  errno: 1054,
+  sqlState: '42S22',
+  sqlMessage: "Unknown column 'model_type' in 'field list'",
+  sql: 'select id, display_name, api_model_name, model_type, price_cents, pricing, edit_pricing, defaults, is_enabled, created_at\n' +
+    '     from generation_models where is_enabled = true\n' +
+    '     order by created_at asc',
+  digest: '705507836'
+}
+⨯ Error: Unknown column 'model_type' in 'field list'
+    at g (D:\code\projects2\image-art\.next\server\chunks\ssr\[root-of-the-server]__111rgey._.js:5:431)
+    at s (D:\code\projects2\image-art\.next\server\chunks\ssr\[root-of-the-server]__03n1gbd._.js:17:3355) {
+  code: 'ER_BAD_FIELD_ERROR',
+  errno: 1054,
+  sqlState: '42S22',
+  sqlMessage: "Unknown column 'model_type' in 'field list'",
+  sql: 'select id, display_name, api_model_name, model_type, price_cents, pricing, edit_pricing, defaults, is_enabled, created_at\n' +
+    '     from generation_models where is_enabled = true\n' +
+    '     order by created_at asc',
+  digest: '705507836'
+}
+⨯ Error: Unknown column 'model_type' in 'field list'
+    at g (D:\code\projects2\image-art\.next\server\chunks\ssr\[root-of-the-server]__111rgey._.js:5:431)
+    at s (D:\code\projects2\image-art\.next\server\chunks\ssr\[root-of-the-server]__03n1gbd._.js:17:3355) {
+  code: 'ER_BAD_FIELD_ERROR',
+  errno: 1054,
+  sqlState: '42S22',
+  sqlMessage: "Unknown column 'model_type' in 'field list'",
+  sql: 'select id, display_name, api_model_name, model_type, price_cents, pricing, edit_pricing, defaults, is_enabled, created_at\n' +
+    '     from generation_models where is_enabled = true\n' +
+    '     order by created_at asc',
+  digest: '705507836'
+}
+⨯ Error: Unknown column 'model_type' in 'field list'
+    at g (D:\code\projects2\image-art\.next\server\chunks\ssr\[root-of-the-server]__111rgey._.js:5:431)
+    at s (D:\code\projects2\image-art\.next\server\chunks\ssr\[root-of-the-server]__03n1gbd._.js:17:3355) {
+  code: 'ER_BAD_FIELD_ERROR',
+  errno: 1054,
+  sqlState: '42S22',
+  sqlMessage: "Unknown column 'model_type' in 'field list'",
+  sql: 'select id, display_name, api_model_name, model_type, price_cents, pricing, edit_pricing, defaults, is_enabled, created_at\n' +
+    '     from generation_models where is_enabled = true\n' +
+    '     order by created_at asc',
+  digest: '705507836'
+}
+⨯ Error: Unknown column 'media_type' in 'field list'
+    at g (D:\code\projects2\image-art\.next\server\chunks\ssr\_0ha_-47._.js:12:693)
+    at g (D:\code\projects2\image-art\.next\server\chunks\ssr\_0ha_-47._.js:75:823)
+    at async s (D:\code\projects2\image-art\.next\server\chunks\ssr\[root-of-the-server]__03n1gbd._.js:17:3249) {
+  code: 'ER_BAD_FIELD_ERROR',
+  errno: 1054,
+  sqlState: '42S22',
+  sqlMessage: "Unknown column 'media_type' in 'field list'",
+  sql: 'select id, user_id, model_id, media_type, prompt, params, status, estimated_cost_cents, provider_job_id,\n' +
+    '            error_message, created_at, updated_at, completed_at\n' +
+    '     from generation_jobs\n' +
+    '     where user_id = ?\n' +
+    '     order by created_at desc\n' +
+    '     limit 6',
+  digest: '3368977586'
+}
+⨯ Error: Unknown column 'media_type' in 'field list'
+    at g (D:\code\projects2\image-art\.next\server\chunks\ssr\_0ha_-47._.js:12:693)
+    at g (D:\code\projects2\image-art\.next\server\chunks\ssr\_0ha_-47._.js:75:823)
+    at async s (D:\code\projects2\image-art\.next\server\chunks\ssr\[root-of-the-server]__03n1gbd._.js:17:3249) {
+  code: 'ER_BAD_FIELD_ERROR',
+  errno: 1054,
+  sqlState: '42S22',
+  sqlMessage: "Unknown column 'media_type' in 'field list'",
+  sql: 'select id, user_id, model_id, media_type, prompt, params, status, estimated_cost_cents, provider_job_id,\n' +
+    '            error_message, created_at, updated_at, completed_at\n' +
+    '     from generation_jobs\n' +
+    '     where user_id = ?\n' +
+    '     order by created_at desc\n' +
+    '     limit 6',
+  digest: '3368977586'
+}

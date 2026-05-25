@@ -1,0 +1,587 @@
+[browser] Image with src "/brand/sample-product.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[browser] Image with src "/brand/sample-edit.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[browser] Image with src "/brand/sample-city.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[browser] Image with src "/brand/sample-story.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[browser] Image with src "/brand/sample-product.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[browser] Image with src "/brand/sample-edit.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[browser] Image with src "/brand/sample-city.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[browser] Image with src "/brand/sample-story.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[browser] Image with src "/brand/sample-product.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[browser] Image with src "/brand/sample-edit.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[browser] Image with src "/brand/sample-city.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[browser] Image with src "/brand/sample-story.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+⨯ Error: Too many connections
+    at countSavedWorksByUser (lib\db\generations.ts:236:34)
+    at getAppData (lib\page-data.ts:43:26)
+    at async CreationWorkspace (components\creation-workspace.tsx:58:82)
+  234 |
+  235 | export async function countSavedWorksByUser(userId: string): Promise<number> {
+> 236 |   const [rows] = await getPool().execute<CountRow[]>(
+      |                                  ^
+  237 |     "select count(distinct job_id, storage_path) as total from generation_assets where us...
+  238 |     [userId]
+  239 |   ); {
+  code: 'ER_CON_COUNT_ERROR',
+  errno: 1040,
+  sqlState: '',
+  sqlMessage: 'Too many connections',
+  sql: undefined,
+  digest: '1557138872'
+}
+⨯ Error: Too many connections
+    at listGenerationModels (lib\db\models.ts:151:34)
+    at CreationWorkspace (components\creation-workspace.tsx:65:29)
+  149 |
+  150 |   const whereSql = where.length > 0 ? ` where ${where.join(" and ")}` : "";
+> 151 |   const [rows] = await getPool().execute<ModelRow[]>(
+      |                                  ^
+  152 |     `select id, display_name, api_model_name, model_type, price_cents, pricing, edit_pric...
+  153 |      from generation_models${whereSql}
+  154 |      order by created_at asc`, {
+  code: 'ER_CON_COUNT_ERROR',
+  errno: 1040,
+  sqlState: '',
+  sqlMessage: 'Too many connections',
+  sql: undefined,
+  digest: '3586646175'
+}
+⨯ Error: Too many connections
+    at findProfileBySessionToken (lib\db\sessions.ts:47:34)
+    at getCurrentUser (lib\auth.ts:37:50)
+    at async getAppData (lib\page-data.ts:25:16)
+    at async CreationWorkspace (components\creation-workspace.tsx:58:82)
+  45 |
+  46 | export async function findProfileBySessionToken(token: string): Promise<Profile | null> {
+> 47 |   const [rows] = await getPool().execute<SessionProfileRow[]>(
+     |                                  ^
+  48 |     `select p.id, p.email, p.display_name, p.role, p.balance_cents, p.created_at, p.update...
+  49 |      from sessions s
+  50 |      inner join profiles p on p.id = s.user_id {
+  code: 'ER_CON_COUNT_ERROR',
+  errno: 1040,
+  sqlState: '',
+  sqlMessage: 'Too many connections',
+  sql: undefined,
+  digest: '3450626420'
+}
+⨯ Error: Too many connections
+    at listGenerationModels (lib\db\models.ts:151:34)
+    at CreationWorkspace (components\creation-workspace.tsx:65:29)
+  149 |
+  150 |   const whereSql = where.length > 0 ? ` where ${where.join(" and ")}` : "";
+> 151 |   const [rows] = await getPool().execute<ModelRow[]>(
+      |                                  ^
+  152 |     `select id, display_name, api_model_name, model_type, price_cents, pricing, edit_pric...
+  153 |      from generation_models${whereSql}
+  154 |      order by created_at asc`, {
+  code: 'ER_CON_COUNT_ERROR',
+  errno: 1040,
+  sqlState: '',
+  sqlMessage: 'Too many connections',
+  sql: undefined,
+  digest: '3586646175'
+}
+⨯ Error: Too many connections
+    at listGenerationModels (lib\db\models.ts:151:34)
+    at CreationWorkspace (components\creation-workspace.tsx:65:29)
+  149 |
+  150 |   const whereSql = where.length > 0 ? ` where ${where.join(" and ")}` : "";
+> 151 |   const [rows] = await getPool().execute<ModelRow[]>(
+      |                                  ^
+  152 |     `select id, display_name, api_model_name, model_type, price_cents, pricing, edit_pric...
+  153 |      from generation_models${whereSql}
+  154 |      order by created_at asc`, {
+  code: 'ER_CON_COUNT_ERROR',
+  errno: 1040,
+  sqlState: '',
+  sqlMessage: 'Too many connections',
+  sql: undefined,
+  digest: '3586646175'
+}
+⨯ Error: Too many connections
+    at listGenerationModels (lib\db\models.ts:151:34)
+    at CreationWorkspace (components\creation-workspace.tsx:65:29)
+  149 |
+  150 |   const whereSql = where.length > 0 ? ` where ${where.join(" and ")}` : "";
+> 151 |   const [rows] = await getPool().execute<ModelRow[]>(
+      |                                  ^
+  152 |     `select id, display_name, api_model_name, model_type, price_cents, pricing, edit_pric...
+  153 |      from generation_models${whereSql}
+  154 |      order by created_at asc`, {
+  code: 'ER_CON_COUNT_ERROR',
+  errno: 1040,
+  sqlState: '',
+  sqlMessage: 'Too many connections',
+  sql: undefined,
+  digest: '3586646175'
+}
+⨯ Error: Too many connections
+    at findProfileBySessionToken (lib\db\sessions.ts:47:34)
+    at getCurrentUser (lib\auth.ts:37:50)
+    at async getAppData (lib\page-data.ts:25:16)
+    at async CreationWorkspace (components\creation-workspace.tsx:58:82)
+  45 |
+  46 | export async function findProfileBySessionToken(token: string): Promise<Profile | null> {
+> 47 |   const [rows] = await getPool().execute<SessionProfileRow[]>(
+     |                                  ^
+  48 |     `select p.id, p.email, p.display_name, p.role, p.balance_cents, p.created_at, p.update...
+  49 |      from sessions s
+  50 |      inner join profiles p on p.id = s.user_id {
+  code: 'ER_CON_COUNT_ERROR',
+  errno: 1040,
+  sqlState: '',
+  sqlMessage: 'Too many connections',
+  sql: undefined,
+  digest: '1296801146'
+}
+⨯ Error: Too many connections
+    at findProfileBySessionToken (lib\db\sessions.ts:47:34)
+    at getCurrentUser (lib\auth.ts:37:50)
+    at async getAppData (lib\page-data.ts:25:16)
+    at async CreationWorkspace (components\creation-workspace.tsx:58:82)
+  45 |
+  46 | export async function findProfileBySessionToken(token: string): Promise<Profile | null> {
+> 47 |   const [rows] = await getPool().execute<SessionProfileRow[]>(
+     |                                  ^
+  48 |     `select p.id, p.email, p.display_name, p.role, p.balance_cents, p.created_at, p.update...
+  49 |      from sessions s
+  50 |      inner join profiles p on p.id = s.user_id {
+  code: 'ER_CON_COUNT_ERROR',
+  errno: 1040,
+  sqlState: '',
+  sqlMessage: 'Too many connections',
+  sql: undefined,
+  digest: '1296801146'
+}
+⨯ Error: Too many connections
+    at findProfileBySessionToken (lib\db\sessions.ts:47:34)
+    at getCurrentUser (lib\auth.ts:37:50)
+    at async getAppData (lib\page-data.ts:25:16)
+    at async CreationWorkspace (components\creation-workspace.tsx:58:82)
+  45 |
+  46 | export async function findProfileBySessionToken(token: string): Promise<Profile | null> {
+> 47 |   const [rows] = await getPool().execute<SessionProfileRow[]>(
+     |                                  ^
+  48 |     `select p.id, p.email, p.display_name, p.role, p.balance_cents, p.created_at, p.update...
+  49 |      from sessions s
+  50 |      inner join profiles p on p.id = s.user_id {
+  code: 'ER_CON_COUNT_ERROR',
+  errno: 1040,
+  sqlState: '',
+  sqlMessage: 'Too many connections',
+  sql: undefined,
+  digest: '3450626420'
+}
+⨯ Error: Too many connections
+    at countSavedWorksByUser (lib\db\generations.ts:236:34)
+    at getAppData (lib\page-data.ts:43:26)
+    at async CreationWorkspace (components\creation-workspace.tsx:58:82)
+  234 |
+  235 | export async function countSavedWorksByUser(userId: string): Promise<number> {
+> 236 |   const [rows] = await getPool().execute<CountRow[]>(
+      |                                  ^
+  237 |     "select count(distinct job_id, storage_path) as total from generation_assets where us...
+  238 |     [userId]
+  239 |   ); {
+  code: 'ER_CON_COUNT_ERROR',
+  errno: 1040,
+  sqlState: '',
+  sqlMessage: 'Too many connections',
+  sql: undefined,
+  digest: '1557138872'
+}
+⨯ Error: Too many connections
+    at countSavedWorksByUser (lib\db\generations.ts:236:34)
+    at getAppData (lib\page-data.ts:43:26)
+    at async CreationWorkspace (components\creation-workspace.tsx:58:82)
+  234 |
+  235 | export async function countSavedWorksByUser(userId: string): Promise<number> {
+> 236 |   const [rows] = await getPool().execute<CountRow[]>(
+      |                                  ^
+  237 |     "select count(distinct job_id, storage_path) as total from generation_assets where us...
+  238 |     [userId]
+  239 |   ); {
+  code: 'ER_CON_COUNT_ERROR',
+  errno: 1040,
+  sqlState: '',
+  sqlMessage: 'Too many connections',
+  sql: undefined,
+  digest: '1557138872'
+}
+⨯ Error: Too many connections
+    at countSavedWorksByUser (lib\db\generations.ts:236:34)
+    at getAppData (lib\page-data.ts:43:26)
+    at async CreationWorkspace (components\creation-workspace.tsx:58:82)
+  234 |
+  235 | export async function countSavedWorksByUser(userId: string): Promise<number> {
+> 236 |   const [rows] = await getPool().execute<CountRow[]>(
+      |                                  ^
+  237 |     "select count(distinct job_id, storage_path) as total from generation_assets where us...
+  238 |     [userId]
+  239 |   ); {
+  code: 'ER_CON_COUNT_ERROR',
+  errno: 1040,
+  sqlState: '',
+  sqlMessage: 'Too many connections',
+  sql: undefined,
+  digest: '1557138872'
+}
+⨯ Error: Too many connections
+    at listGenerationModels (lib\db\models.ts:151:34)
+    at CreationWorkspace (components\creation-workspace.tsx:65:29)
+  149 |
+  150 |   const whereSql = where.length > 0 ? ` where ${where.join(" and ")}` : "";
+> 151 |   const [rows] = await getPool().execute<ModelRow[]>(
+      |                                  ^
+  152 |     `select id, display_name, api_model_name, model_type, price_cents, pricing, edit_pric...
+  153 |      from generation_models${whereSql}
+  154 |      order by created_at asc`, {
+  code: 'ER_CON_COUNT_ERROR',
+  errno: 1040,
+  sqlState: '',
+  sqlMessage: 'Too many connections',
+  sql: undefined,
+  digest: '3586646175'
+}
+⨯ Error: Too many connections
+    at listGenerationModels (lib\db\models.ts:151:34)
+    at CreationWorkspace (components\creation-workspace.tsx:65:29)
+  149 |
+  150 |   const whereSql = where.length > 0 ? ` where ${where.join(" and ")}` : "";
+> 151 |   const [rows] = await getPool().execute<ModelRow[]>(
+      |                                  ^
+  152 |     `select id, display_name, api_model_name, model_type, price_cents, pricing, edit_pric...
+  153 |      from generation_models${whereSql}
+  154 |      order by created_at asc`, {
+  code: 'ER_CON_COUNT_ERROR',
+  errno: 1040,
+  sqlState: '',
+  sqlMessage: 'Too many connections',
+  sql: undefined,
+  digest: '3586646175'
+}
+⨯ Error: Too many connections
+    at findProfileBySessionToken (lib\db\sessions.ts:47:34)
+    at getCurrentUser (lib\auth.ts:37:50)
+    at async getAppData (lib\page-data.ts:25:16)
+    at async CreationWorkspace (components\creation-workspace.tsx:58:82)
+  45 |
+  46 | export async function findProfileBySessionToken(token: string): Promise<Profile | null> {
+> 47 |   const [rows] = await getPool().execute<SessionProfileRow[]>(
+     |                                  ^
+  48 |     `select p.id, p.email, p.display_name, p.role, p.balance_cents, p.created_at, p.update...
+  49 |      from sessions s
+  50 |      inner join profiles p on p.id = s.user_id {
+  code: 'ER_CON_COUNT_ERROR',
+  errno: 1040,
+  sqlState: '',
+  sqlMessage: 'Too many connections',
+  sql: undefined,
+  digest: '1296801146'
+}
+⨯ Error: Too many connections
+    at findProfileBySessionToken (lib\db\sessions.ts:47:34)
+    at getCurrentUser (lib\auth.ts:37:50)
+    at async getAppData (lib\page-data.ts:25:16)
+    at async CreationWorkspace (components\creation-workspace.tsx:58:82)
+  45 |
+  46 | export async function findProfileBySessionToken(token: string): Promise<Profile | null> {
+> 47 |   const [rows] = await getPool().execute<SessionProfileRow[]>(
+     |                                  ^
+  48 |     `select p.id, p.email, p.display_name, p.role, p.balance_cents, p.created_at, p.update...
+  49 |      from sessions s
+  50 |      inner join profiles p on p.id = s.user_id {
+  code: 'ER_CON_COUNT_ERROR',
+  errno: 1040,
+  sqlState: '',
+  sqlMessage: 'Too many connections',
+  sql: undefined,
+  digest: '1296801146'
+}
+⨯ Error: Too many connections
+    at findProfileBySessionToken (lib\db\sessions.ts:47:34)
+    at getCurrentUser (lib\auth.ts:37:50)
+    at async getAppData (lib\page-data.ts:25:16)
+    at async CreationWorkspace (components\creation-workspace.tsx:58:82)
+  45 |
+  46 | export async function findProfileBySessionToken(token: string): Promise<Profile | null> {
+> 47 |   const [rows] = await getPool().execute<SessionProfileRow[]>(
+     |                                  ^
+  48 |     `select p.id, p.email, p.display_name, p.role, p.balance_cents, p.created_at, p.update...
+  49 |      from sessions s
+  50 |      inner join profiles p on p.id = s.user_id {
+  code: 'ER_CON_COUNT_ERROR',
+  errno: 1040,
+  sqlState: '',
+  sqlMessage: 'Too many connections',
+  sql: undefined,
+  digest: '3450626420'
+}
+⨯ Error: Too many connections
+    at countSavedWorksByUser (lib\db\generations.ts:236:34)
+    at getAppData (lib\page-data.ts:43:26)
+    at async CreationWorkspace (components\creation-workspace.tsx:58:82)
+  234 |
+  235 | export async function countSavedWorksByUser(userId: string): Promise<number> {
+> 236 |   const [rows] = await getPool().execute<CountRow[]>(
+      |                                  ^
+  237 |     "select count(distinct job_id, storage_path) as total from generation_assets where us...
+  238 |     [userId]
+  239 |   ); {
+  code: 'ER_CON_COUNT_ERROR',
+  errno: 1040,
+  sqlState: '',
+  sqlMessage: 'Too many connections',
+  sql: undefined,
+  digest: '1557138872'
+}
+⨯ Error: Too many connections
+    at countSavedWorksByUser (lib\db\generations.ts:236:34)
+    at getAppData (lib\page-data.ts:43:26)
+    at async CreationWorkspace (components\creation-workspace.tsx:58:82)
+  234 |
+  235 | export async function countSavedWorksByUser(userId: string): Promise<number> {
+> 236 |   const [rows] = await getPool().execute<CountRow[]>(
+      |                                  ^
+  237 |     "select count(distinct job_id, storage_path) as total from generation_assets where us...
+  238 |     [userId]
+  239 |   ); {
+  code: 'ER_CON_COUNT_ERROR',
+  errno: 1040,
+  sqlState: '',
+  sqlMessage: 'Too many connections',
+  sql: undefined,
+  digest: '1557138872'
+}
+⨯ Error: Too many connections
+    at countSavedWorksByUser (lib\db\generations.ts:236:34)
+    at getAppData (lib\page-data.ts:43:26)
+    at async CreationWorkspace (components\creation-workspace.tsx:58:82)
+  234 |
+  235 | export async function countSavedWorksByUser(userId: string): Promise<number> {
+> 236 |   const [rows] = await getPool().execute<CountRow[]>(
+      |                                  ^
+  237 |     "select count(distinct job_id, storage_path) as total from generation_assets where us...
+  238 |     [userId]
+  239 |   ); {
+  code: 'ER_CON_COUNT_ERROR',
+  errno: 1040,
+  sqlState: '',
+  sqlMessage: 'Too many connections',
+  sql: undefined,
+  digest: '1557138872'
+}
+⨯ Error: Too many connections
+    at listGenerationModels (lib\db\models.ts:151:34)
+    at CreationWorkspace (components\creation-workspace.tsx:65:29)
+  149 |
+  150 |   const whereSql = where.length > 0 ? ` where ${where.join(" and ")}` : "";
+> 151 |   const [rows] = await getPool().execute<ModelRow[]>(
+      |                                  ^
+  152 |     `select id, display_name, api_model_name, model_type, price_cents, pricing, edit_pric...
+  153 |      from generation_models${whereSql}
+  154 |      order by created_at asc`, {
+  code: 'ER_CON_COUNT_ERROR',
+  errno: 1040,
+  sqlState: '',
+  sqlMessage: 'Too many connections',
+  sql: undefined,
+  digest: '3586646175'
+}
+⨯ Error: Too many connections
+    at findProfileBySessionToken (lib\db\sessions.ts:47:34)
+    at getCurrentUser (lib\auth.ts:37:50)
+    at async getAppData (lib\page-data.ts:25:16)
+    at async CreationWorkspace (components\creation-workspace.tsx:58:82)
+  45 |
+  46 | export async function findProfileBySessionToken(token: string): Promise<Profile | null> {
+> 47 |   const [rows] = await getPool().execute<SessionProfileRow[]>(
+     |                                  ^
+  48 |     `select p.id, p.email, p.display_name, p.role, p.balance_cents, p.created_at, p.update...
+  49 |      from sessions s
+  50 |      inner join profiles p on p.id = s.user_id {
+  code: 'ER_CON_COUNT_ERROR',
+  errno: 1040,
+  sqlState: '',
+  sqlMessage: 'Too many connections',
+  sql: undefined,
+  digest: '3450626420'
+}
+⨯ Error: Too many connections
+    at countSavedWorksByUser (lib\db\generations.ts:236:34)
+    at getAppData (lib\page-data.ts:43:26)
+    at async CreationWorkspace (components\creation-workspace.tsx:58:82)
+  234 |
+  235 | export async function countSavedWorksByUser(userId: string): Promise<number> {
+> 236 |   const [rows] = await getPool().execute<CountRow[]>(
+      |                                  ^
+  237 |     "select count(distinct job_id, storage_path) as total from generation_assets where us...
+  238 |     [userId]
+  239 |   ); {
+  code: 'ER_CON_COUNT_ERROR',
+  errno: 1040,
+  sqlState: '',
+  sqlMessage: 'Too many connections',
+  sql: undefined,
+  digest: '1557138872'
+}
+[browser] Uncaught Error: Too many connections
+    at listGenerationModels (lib\db\models.ts:151:34)
+    at CreationWorkspace (components\creation-workspace.tsx:65:29)
+  149 |
+  150 |   const whereSql = where.length > 0 ? ` where ${where.join(" and ")}` : "";
+> 151 |   const [rows] = await getPool().execute<ModelRow[]>(
+      |                                  ^
+  152 |     `select id, display_name, api_model_name, model_type, price_cents, pricing, edit_pric...
+  153 |      from generation_models${whereSql}
+  154 |      order by created_at asc`,
+[browser] Uncaught Error: Too many connections
+    at findProfileBySessionToken (lib\db\sessions.ts:47:34)
+    at getCurrentUser (lib\auth.ts:37:50)
+    at  getAppData (lib\page-data.ts:25:16)
+    at  CreationWorkspace (components\creation-workspace.tsx:58:82)
+  45 |
+  46 | export async function findProfileBySessionToken(token: string): Promise<Profile | null> {
+> 47 |   const [rows] = await getPool().execute<SessionProfileRow[]>(
+     |                                  ^
+  48 |     `select p.id, p.email, p.display_name, p.role, p.balance_cents, p.created_at, p.update...
+  49 |      from sessions s
+  50 |      inner join profiles p on p.id = s.user_id
+⨯ Error: Too many connections
+    at countSavedWorksByUser (lib\db\generations.ts:236:34)
+    at getAppData (lib\page-data.ts:43:26)
+    at async CreationWorkspace (components\creation-workspace.tsx:58:82)
+  234 |
+  235 | export async function countSavedWorksByUser(userId: string): Promise<number> {
+> 236 |   const [rows] = await getPool().execute<CountRow[]>(
+      |                                  ^
+  237 |     "select count(distinct job_id, storage_path) as total from generation_assets where us...
+  238 |     [userId]
+  239 |   ); {
+  code: 'ER_CON_COUNT_ERROR',
+  errno: 1040,
+  sqlState: '',
+  sqlMessage: 'Too many connections',
+  sql: undefined,
+  digest: '1557138872'
+}
+[browser] Uncaught Error: Too many connections
+    at countSavedWorksByUser (lib\db\generations.ts:236:34)
+    at getAppData (lib\page-data.ts:43:26)
+    at  CreationWorkspace (components\creation-workspace.tsx:58:82)
+  234 |
+  235 | export async function countSavedWorksByUser(userId: string): Promise<number> {
+> 236 |   const [rows] = await getPool().execute<CountRow[]>(
+      |                                  ^
+  237 |     "select count(distinct job_id, storage_path) as total from generation_assets where us...
+  238 |     [userId]
+  239 |   );
+[browser] Uncaught TypeError: Failed to execute 'measure' on 'Performance': '​CreationWorkspace' cannot have a negative time stamp.
+⨯ Error: Too many connections
+    at countSavedWorksByUser (lib\db\generations.ts:236:34)
+    at getAppData (lib\page-data.ts:43:26)
+    at async HomePage (app\page.tsx:96:36)
+  234 |
+  235 | export async function countSavedWorksByUser(userId: string): Promise<number> {
+> 236 |   const [rows] = await getPool().execute<CountRow[]>(
+      |                                  ^
+  237 |     "select count(distinct job_id, storage_path) as total from generation_assets where us...
+  238 |     [userId]
+  239 |   ); {
+  code: 'ER_CON_COUNT_ERROR',
+  errno: 1040,
+  sqlState: '',
+  sqlMessage: 'Too many connections',
+  sql: undefined,
+  digest: '4197781196'
+}
+⨯ Error: Too many connections
+    at countSavedWorksByUser (lib\db\generations.ts:236:34)
+    at getAppData (lib\page-data.ts:43:26)
+    at async HomePage (app\page.tsx:96:36)
+  234 |
+  235 | export async function countSavedWorksByUser(userId: string): Promise<number> {
+> 236 |   const [rows] = await getPool().execute<CountRow[]>(
+      |                                  ^
+  237 |     "select count(distinct job_id, storage_path) as total from generation_assets where us...
+  238 |     [userId]
+  239 |   ); {
+  code: 'ER_CON_COUNT_ERROR',
+  errno: 1040,
+  sqlState: '',
+  sqlMessage: 'Too many connections',
+  sql: undefined,
+  digest: '4197781196'
+}
+[browser] Uncaught Error: Too many connections
+    at countSavedWorksByUser (lib\db\generations.ts:236:34)
+    at getAppData (lib\page-data.ts:43:26)
+    at  HomePage (app\page.tsx:96:36)
+  234 |
+  235 | export async function countSavedWorksByUser(userId: string): Promise<number> {
+> 236 |   const [rows] = await getPool().execute<CountRow[]>(
+      |                                  ^
+  237 |     "select count(distinct job_id, storage_path) as total from generation_assets where us...
+  238 |     [userId]
+  239 |   );
+[browser] Uncaught TypeError: Failed to execute 'measure' on 'Performance': '​HomePage' cannot have a negative time stamp.
+⨯ Error: Too many connections
+    at countSavedWorksByUser (lib\db\generations.ts:236:34)
+    at getAppData (lib\page-data.ts:43:26)
+    at async HomePage (app\page.tsx:96:36)
+  234 |
+  235 | export async function countSavedWorksByUser(userId: string): Promise<number> {
+> 236 |   const [rows] = await getPool().execute<CountRow[]>(
+      |                                  ^
+  237 |     "select count(distinct job_id, storage_path) as total from generation_assets where us...
+  238 |     [userId]
+  239 |   ); {
+  code: 'ER_CON_COUNT_ERROR',
+  errno: 1040,
+  sqlState: '',
+  sqlMessage: 'Too many connections',
+  sql: undefined,
+  digest: '4197781196'
+}
+[browser] Uncaught Error: Too many connections
+    at countSavedWorksByUser (lib\db\generations.ts:236:34)
+    at getAppData (lib\page-data.ts:43:26)
+    at  HomePage (app\page.tsx:96:36)
+  234 |
+  235 | export async function countSavedWorksByUser(userId: string): Promise<number> {
+> 236 |   const [rows] = await getPool().execute<CountRow[]>(
+      |                                  ^
+  237 |     "select count(distinct job_id, storage_path) as total from generation_assets where us...
+  238 |     [userId]
+  239 |   );
+[browser] Uncaught TypeError: Failed to execute 'measure' on 'Performance': '​HomePage' cannot have a negative time stamp.
+⨯ Error: Too many connections
+    at countSavedWorksByUser (lib\db\generations.ts:236:34)
+    at getAppData (lib\page-data.ts:43:26)
+    at async HomePage (app\page.tsx:96:36)
+  234 |
+  235 | export async function countSavedWorksByUser(userId: string): Promise<number> {
+> 236 |   const [rows] = await getPool().execute<CountRow[]>(
+      |                                  ^
+  237 |     "select count(distinct job_id, storage_path) as total from generation_assets where us...
+  238 |     [userId]
+  239 |   ); {
+  code: 'ER_CON_COUNT_ERROR',
+  errno: 1040,
+  sqlState: '',
+  sqlMessage: 'Too many connections',
+  sql: undefined,
+  digest: '4197781196'
+}
+[browser] Uncaught Error: Too many connections
+    at countSavedWorksByUser (lib\db\generations.ts:236:34)
+    at getAppData (lib\page-data.ts:43:26)
+    at  HomePage (app\page.tsx:96:36)
+  234 |
+  235 | export async function countSavedWorksByUser(userId: string): Promise<number> {
+> 236 |   const [rows] = await getPool().execute<CountRow[]>(
+      |                                  ^
+  237 |     "select count(distinct job_id, storage_path) as total from generation_assets where us...
+  238 |     [userId]
+  239 |   );
+[browser] Uncaught TypeError: Failed to execute 'measure' on 'Performance': '​HomePage' cannot have a negative time stamp.

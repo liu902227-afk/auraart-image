@@ -1,0 +1,297 @@
+⨯ ./components/nav.tsx:64:1
+'import', and 'export' cannot be used outside of module code
+  [90m62 |[0m
+  [90m63 |[0m [36mexport[0m [36mfunction[0m [33mNavigation[0m({ user, service = [32m"all"[0m }: { user: [33mCurrentUser[0m | [36mnull[0m; service?..[33m.[0m
+[31m[1m>[0m [90m64 |[0m [36mexport[0m [36mfunction[0m [33mNavigation[0m({ user, service = [32m"user"[0m }: { user: [33mCurrentUser[0m | [36mnull[0m; service...
+  [90m   |[0m [31m[1m^^^^^^[0m
+  [90m65 |[0m   [36mconst[0m navLinks = service === [32m"admin"[0m ? adminLinks : links;
+  [90m66 |[0m   [36mconst[0m mobileNavLinks = service === [32m"admin"[0m ? adminLinks : mobileLinks;
+  [90m67 |[0m   [36mconst[0m homePath = getServiceHomePath(service);
+
+Parsing ecmascript source code failed
+
+Import trace:
+  Server Component:
+    ./components/nav.tsx
+    ./components/app-shell.tsx
+    ./components/creation-workspace.tsx
+    ./app/edit/page.tsx
+
+
+[browser] ./components/nav.tsx:64:1
+'import', and 'export' cannot be used outside of module code
+  62 |
+  63 | export function Navigation({ user, service = "all" }: { user: CurrentUser | null; service?...
+> 64 | export function Navigation({ user, service = "user" }: { user: CurrentUser | null; service...
+     | ^^^^^^
+  65 |   const navLinks = service === "admin" ? adminLinks : links;
+  66 |   const mobileNavLinks = service === "admin" ? adminLinks : mobileLinks;
+  67 |   const homePath = getServiceHomePath(service);
+
+Parsing ecmascript source code failed
+
+Import trace:
+  Server Component:
+    ./components/nav.tsx
+    ./components/app-shell.tsx
+    ./components/creation-workspace.tsx
+    ./app/edit/page.tsx 
+[browser] ./components/nav.tsx:64:1
+'import', and 'export' cannot be used outside of module code
+  62 |
+  63 | export function Navigation({ user, service = "all" }: { user: CurrentUser | null; service?...
+> 64 | export function Navigation({ user, service = "user" }: { user: CurrentUser | null; service...
+     | ^^^^^^
+  65 |   const navLinks = service === "admin" ? adminLinks : links;
+  66 |   const mobileNavLinks = service === "admin" ? adminLinks : mobileLinks;
+  67 |   const homePath = getServiceHomePath(service);
+
+Parsing ecmascript source code failed
+
+Import trace:
+  Server Component:
+    ./components/nav.tsx
+    ./components/app-shell.tsx
+    ./components/creation-workspace.tsx
+    ./app/edit/page.tsx 
+[browser] ./components/nav.tsx:64:1
+'import', and 'export' cannot be used outside of module code
+  62 |
+  63 | export function Navigation({ user, service = "all" }: { user: CurrentUser | null; service?...
+> 64 | export function Navigation({ user, service = "user" }: { user: CurrentUser | null; service...
+     | ^^^^^^
+  65 |   const navLinks = service === "admin" ? adminLinks : links;
+  66 |   const mobileNavLinks = service === "admin" ? adminLinks : mobileLinks;
+  67 |   const homePath = getServiceHomePath(service);
+
+Parsing ecmascript source code failed
+
+Import trace:
+  Server Component:
+    ./components/nav.tsx
+    ./components/app-shell.tsx
+    ./components/creation-workspace.tsx
+    ./app/edit/page.tsx 
+[browser] ./components/nav.tsx:64:1
+'import', and 'export' cannot be used outside of module code
+  62 |
+  63 | export function Navigation({ user, service = "all" }: { user: CurrentUser | null; service?...
+> 64 | export function Navigation({ user, service = "user" }: { user: CurrentUser | null; service...
+     | ^^^^^^
+  65 |   const navLinks = service === "admin" ? adminLinks : links;
+  66 |   const mobileNavLinks = service === "admin" ? adminLinks : mobileLinks;
+  67 |   const homePath = getServiceHomePath(service);
+
+Parsing ecmascript source code failed
+
+Import trace:
+  Server Component:
+    ./components/nav.tsx
+    ./components/app-shell.tsx
+    ./components/creation-workspace.tsx
+    ./app/edit/page.tsx 
+⨯ ./components/nav.tsx:64:1
+'import', and 'export' cannot be used outside of module code
+  [90m62 |[0m
+  [90m63 |[0m [36mexport[0m [36mfunction[0m [33mNavigation[0m({ user, service = [32m"all"[0m }: { user: [33mCurrentUser[0m | [36mnull[0m; service?..[33m.[0m
+[31m[1m>[0m [90m64 |[0m [36mexport[0m [36mfunction[0m [33mNavigation[0m({ user, service = [32m"user"[0m }: { user: [33mCurrentUser[0m | [36mnull[0m; service...
+  [90m   |[0m [31m[1m^^^^^^[0m
+  [90m65 |[0m   [36mconst[0m navLinks = service === [32m"admin"[0m ? adminLinks : links;
+  [90m66 |[0m   [36mconst[0m mobileNavLinks = service === [32m"admin"[0m ? adminLinks : mobileLinks;
+  [90m67 |[0m   [36mconst[0m homePath = getServiceHomePath(service);
+
+Parsing ecmascript source code failed
+
+Import trace:
+  Server Component:
+    ./components/nav.tsx
+    ./components/app-shell.tsx
+    ./components/creation-workspace.tsx
+    ./app/edit/page.tsx
+
+
+⨯ ./components/nav.tsx:64:1
+'import', and 'export' cannot be used outside of module code
+  [90m62 |[0m
+  [90m63 |[0m [36mexport[0m [36mfunction[0m [33mNavigation[0m({ user, service = [32m"all"[0m }: { user: [33mCurrentUser[0m | [36mnull[0m; service?..[33m.[0m
+[31m[1m>[0m [90m64 |[0m [36mexport[0m [36mfunction[0m [33mNavigation[0m({ user, service = [32m"user"[0m }: { user: [33mCurrentUser[0m | [36mnull[0m; service...
+  [90m   |[0m [31m[1m^^^^^^[0m
+  [90m65 |[0m   [36mconst[0m navLinks = service === [32m"admin"[0m ? adminLinks : links;
+  [90m66 |[0m   [36mconst[0m mobileNavLinks = service === [32m"admin"[0m ? adminLinks : mobileLinks;
+  [90m67 |[0m   [36mconst[0m homePath = getServiceHomePath(service);
+
+Parsing ecmascript source code failed
+
+Import trace:
+  Server Component:
+    ./components/nav.tsx
+    ./components/app-shell.tsx
+    ./components/creation-workspace.tsx
+    ./app/edit/page.tsx
+
+
+⨯ ./components/nav.tsx:64:1
+'import', and 'export' cannot be used outside of module code
+  [90m62 |[0m
+  [90m63 |[0m [36mexport[0m [36mfunction[0m [33mNavigation[0m({ user, service = [32m"all"[0m }: { user: [33mCurrentUser[0m | [36mnull[0m; service?..[33m.[0m
+[31m[1m>[0m [90m64 |[0m [36mexport[0m [36mfunction[0m [33mNavigation[0m({ user, service = [32m"user"[0m }: { user: [33mCurrentUser[0m | [36mnull[0m; service...
+  [90m   |[0m [31m[1m^^^^^^[0m
+  [90m65 |[0m   [36mconst[0m navLinks = service === [32m"admin"[0m ? adminLinks : links;
+  [90m66 |[0m   [36mconst[0m mobileNavLinks = service === [32m"admin"[0m ? adminLinks : mobileLinks;
+  [90m67 |[0m   [36mconst[0m homePath = getServiceHomePath(service);
+
+Parsing ecmascript source code failed
+
+Import trace:
+  Server Component:
+    ./components/nav.tsx
+    ./components/app-shell.tsx
+    ./components/creation-workspace.tsx
+    ./app/edit/page.tsx
+
+
+[browser] Uncaught Error: ./components/nav.tsx:64:1
+'import', and 'export' cannot be used outside of module code
+  62 |
+  63 | export function Navigation({ user, service = "all" }: { user: CurrentUser | null; service?...
+> 64 | export function Navigation({ user, service = "user" }: { user: CurrentUser | null; service...
+     | ^^^^^^
+  65 |   const navLinks = service === "admin" ? adminLinks : links;
+  66 |   const mobileNavLinks = service === "admin" ? adminLinks : mobileLinks;
+  67 |   const homePath = getServiceHomePath(service);
+
+Parsing ecmascript source code failed
+
+Import trace:
+  Server Component:
+    ./components/nav.tsx
+    ./components/app-shell.tsx
+    ./components/creation-workspace.tsx
+    ./app/edit/page.tsx
+
+
+    at <unknown> (Error: ./components/nav.tsx:64:1)
+    at <unknown> (Error: (./components/nav.tsx:64:1)
+[browser] ./components/nav.tsx:64:1
+'import', and 'export' cannot be used outside of module code
+  62 |
+  63 | export function Navigation({ user, service = "all" }: { user: CurrentUser | null; service?...
+> 64 | export function Navigation({ user, service = "user" }: { user: CurrentUser | null; service...
+     | ^^^^^^
+  65 |   const navLinks = service === "admin" ? adminLinks : links;
+  66 |   const mobileNavLinks = service === "admin" ? adminLinks : mobileLinks;
+  67 |   const homePath = getServiceHomePath(service);
+
+Parsing ecmascript source code failed
+
+Import trace:
+  Server Component:
+    ./components/nav.tsx
+    ./components/app-shell.tsx
+    ./components/creation-workspace.tsx
+    ./app/edit/page.tsx 
+[browser] ./components/nav.tsx:64:1
+'import', and 'export' cannot be used outside of module code
+  62 |
+  63 | export function Navigation({ user, service = "all" }: { user: CurrentUser | null; service?...
+> 64 | export function Navigation({ user, service = "user" }: { user: CurrentUser | null; service...
+     | ^^^^^^
+  65 |   const navLinks = service === "admin" ? adminLinks : links;
+  66 |   const mobileNavLinks = service === "admin" ? adminLinks : mobileLinks;
+  67 |   const homePath = getServiceHomePath(service);
+
+Parsing ecmascript source code failed
+
+Import trace:
+  Server Component:
+    ./components/nav.tsx
+    ./components/app-shell.tsx
+    ./components/creation-workspace.tsx
+    ./app/generate/page.tsx 
+[browser] ./components/nav.tsx:64:1
+'import', and 'export' cannot be used outside of module code
+  62 |
+  63 | export function Navigation({ user, service = "all" }: { user: CurrentUser | null; service?...
+> 64 | export function Navigation({ user, service = "user" }: { user: CurrentUser | null; service...
+     | ^^^^^^
+  65 |   const navLinks = service === "admin" ? adminLinks : links;
+  66 |   const mobileNavLinks = service === "admin" ? adminLinks : mobileLinks;
+  67 |   const homePath = getServiceHomePath(service);
+
+Parsing ecmascript source code failed
+
+Import trace:
+  Server Component:
+    ./components/nav.tsx
+    ./components/app-shell.tsx
+    ./app/apps/page.tsx 
+[browser] ./components/nav.tsx:64:1
+'import', and 'export' cannot be used outside of module code
+  62 |
+  63 | export function Navigation({ user, service = "all" }: { user: CurrentUser | null; service?...
+> 64 | export function Navigation({ user, service = "user" }: { user: CurrentUser | null; service...
+     | ^^^^^^
+  65 |   const navLinks = service === "admin" ? adminLinks : links;
+  66 |   const mobileNavLinks = service === "admin" ? adminLinks : mobileLinks;
+  67 |   const homePath = getServiceHomePath(service);
+
+Parsing ecmascript source code failed
+
+Import trace:
+  Server Component:
+    ./components/nav.tsx
+    ./components/app-shell.tsx
+    ./app/templates/page.tsx 
+[browser] ./components/nav.tsx:64:1
+'import', and 'export' cannot be used outside of module code
+  62 |
+  63 | export function Navigation({ user, service = "all" }: { user: CurrentUser | null; service?...
+> 64 | export function Navigation({ user, service = "user" }: { user: CurrentUser | null; service...
+     | ^^^^^^
+  65 |   const navLinks = service === "admin" ? adminLinks : links;
+  66 |   const mobileNavLinks = service === "admin" ? adminLinks : mobileLinks;
+  67 |   const homePath = getServiceHomePath(service);
+
+Parsing ecmascript source code failed
+
+Import trace:
+  Server Component:
+    ./components/nav.tsx
+    ./components/app-shell.tsx
+    ./app/admin/recharge-orders/page.tsx 
+[browser] ./components/nav.tsx:64:1
+'import', and 'export' cannot be used outside of module code
+  62 |
+  63 | export function Navigation({ user, service = "all" }: { user: CurrentUser | null; service?...
+> 64 | export function Navigation({ user, service = "user" }: { user: CurrentUser | null; service...
+     | ^^^^^^
+  65 |   const navLinks = service === "admin" ? adminLinks : links;
+  66 |   const mobileNavLinks = service === "admin" ? adminLinks : mobileLinks;
+  67 |   const homePath = getServiceHomePath(service);
+
+Parsing ecmascript source code failed
+
+Import trace:
+  Server Component:
+    ./components/nav.tsx
+    ./components/app-shell.tsx
+    ./app/admin/usage-logs/page.tsx 
+[browser] ./components/nav.tsx:64:1
+'import', and 'export' cannot be used outside of module code
+  62 |
+  63 | export function Navigation({ user, service = "all" }: { user: CurrentUser | null; service?...
+> 64 | export function Navigation({ user, service = "user" }: { user: CurrentUser | null; service...
+     | ^^^^^^
+  65 |   const navLinks = service === "admin" ? adminLinks : links;
+  66 |   const mobileNavLinks = service === "admin" ? adminLinks : mobileLinks;
+  67 |   const homePath = getServiceHomePath(service);
+
+Parsing ecmascript source code failed
+
+Import trace:
+  Server Component:
+    ./components/nav.tsx
+    ./components/app-shell.tsx
+    ./components/creation-workspace.tsx
+    ./app/edit/page.tsx 
+⚠ Found a change in next.config.mjs. Restarting the server to apply the changes...
