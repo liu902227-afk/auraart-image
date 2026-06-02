@@ -64,6 +64,8 @@ export type UsageLogItem = GenerationJob & {
   operation_type: "generate" | "edit";
 };
 
+export type GenerationOperation = "generate" | "edit";
+
 function parseJson(value: string | Record<string, unknown>): Record<string, unknown> {
   if (typeof value !== "string") {
     return value;
@@ -268,22 +270,53 @@ export async function getGenerationJobByIdForUser(id: string, userId: string): P
   return job ?? null;
 }
 
-export async function getLatestSuccessfulGenerationJobWithAssetByUser(userId: string): Promise<GenerationJob | null> {
+export async function getLatestSuccessfulGenerationJobWithAssetByUser(userId: string, operation?: GenerationOperation): Promise<GenerationJob | null> {
+  const filters = [
+    "g.user_id = ?",
+    "g.media_type = 'image'",
+    "g.status = 'succeeded'",
+    `exists (
+      select 1
+      from generation_assets a
+      where a.job_id = g.id and a.media_type = 'image'
+    )`
+  ];
+  const values = [userId];
+
+  if (operation === "edit") {
+    filters.push(`(
+      json_unquote(json_extract(g.params, '$.operation')) in ('edit', 'image_edit')
+      or json_unquote(json_extract(g.params, '$.mode')) in ('edit', 'image_edit')
+      or json_unquote(json_extract(g.params, '$.type')) in ('edit', 'image_edit')
+      or exists (
+        select 1
+        from wallet_ledger wl
+        where wl.job_id = g.id and wl.reason like '图片编辑扣费%'
+      )
+    )`);
+  }
+
+  if (operation === "generate") {
+    filters.push(`(
+      json_unquote(json_extract(g.params, '$.operation')) = 'generate'
+      or json_unquote(json_extract(g.params, '$.mode')) = 'generate'
+      or json_unquote(json_extract(g.params, '$.type')) = 'generate'
+      or exists (
+        select 1
+        from wallet_ledger wl
+        where wl.job_id = g.id and wl.reason like '生成图片扣费%'
+      )
+    )`);
+  }
+
   const [rows] = await getPool().execute<JobRow[]>(
     `select g.id, g.user_id, g.model_id, g.media_type, g.prompt, g.params, g.status, g.estimated_cost_cents, g.provider_job_id,
             g.error_message, g.created_at, g.updated_at, g.completed_at
      from generation_jobs g
-     where g.user_id = ?
-       and g.media_type = 'image'
-       and g.status = 'succeeded'
-       and exists (
-         select 1
-         from generation_assets a
-         where a.job_id = g.id and a.media_type = 'image'
-       )
+     where ${filters.join(" and ")}
      order by g.created_at desc
      limit 1`,
-    [userId]
+    values
   );
 
   const [job] = await attachAssets(rows.map(mapJob));

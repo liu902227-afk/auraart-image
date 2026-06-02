@@ -102,6 +102,18 @@ export function getDatabaseErrorMessage(error: unknown): string {
       return "模板不存在或已下架。";
     }
 
+    if (error.message.includes("APPLICATION_NOT_FOUND")) {
+      return "应用不存在或已下架。";
+    }
+
+    if (error.message.includes("APPLICATION_PROMPT_EXAMPLE_NOT_FOUND")) {
+      return "应用示例不存在或已下架。";
+    }
+
+    if ((error.message.includes("applications_slug_unique") || error.message.includes("Duplicate entry")) && error.message.includes("applications")) {
+      return "应用链接标识已存在，请换一个。";
+    }
+
     if (error.message.includes("PROMPT_TEMPLATE_COVER_REQUIRED")) {
       return "请上传模板封面图。";
     }
@@ -132,6 +144,23 @@ export function getDatabaseErrorMessage(error: unknown): string {
 
     if (error.message.includes("Unsupported payment provider")) {
       return "支付渠道暂未支持。";
+    }
+
+    if (error.message.includes("Missing required environment variable: ALIPAY_")) {
+      return "支付宝支付参数未配置完整，请检查 ALIPAY_APP_ID、ALIPAY_PRIVATE_KEY 和 ALIPAY_PUBLIC_KEY。";
+    }
+
+    if (error.message.includes("ALIPAY_PUBLIC_KEY_MUST_BE_ALIPAY_PUBLIC_KEY_NOT_APP_PUBLIC_KEY")) {
+      return "支付宝公钥配置错误，请填写支付宝公钥，不要填写应用公钥。";
+    }
+
+    if (
+      error.message.includes("INVALID_ALIPAY_APP_ID") ||
+      error.message.includes("INVALID_ALIPAY_SELLER_ID") ||
+      error.message.includes("INVALID_ALIPAY_SIGNATURE") ||
+      error.message.includes("INVALID_ALIPAY_CALLBACK")
+    ) {
+      return "支付宝回调校验失败。";
     }
 
     if (error.message.includes("INVALID_STORAGE_PATH")) {

@@ -24,7 +24,7 @@ export default async function TemplatesPage() {
         {user ? (
           <section className="page-section immersive-section template-master-section">
             <h1 className="sr-only">应用案例</h1>
-            {templates.length > 0 ? <PromptTemplateLibrary templates={templates} /> : <EmptyState title="暂无可用应用案例" description="请联系管理员在前台 Prompt 管理中发布案例。" />}
+            {templates.length > 0 ? <PromptTemplateLibrary templates={templates} /> : <EmptyState title="暂无可用应用案例" description="请联系管理员在优秀示例管理中发布案例。" />}
           </section>
         ) : null}
       </div>

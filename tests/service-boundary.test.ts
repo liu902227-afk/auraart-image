@@ -35,6 +35,7 @@ describe("service boundary", () => {
     expect(getServiceBoundaryDecision("admin", "/login")).toEqual({ action: "allow" });
     expect(getServiceBoundaryDecision("admin", "/api/auth/sign-in")).toEqual({ action: "allow" });
     expect(getServiceBoundaryDecision("user", "/api/prompt-templates/id/cover")).toEqual({ action: "allow" });
+    expect(getServiceBoundaryDecision("user", "/api/application-examples/id/cover")).toEqual({ action: "allow" });
     expect(getServiceBoundaryDecision("admin", "/api/assets/id")).toEqual({ action: "allow" });
   });
 

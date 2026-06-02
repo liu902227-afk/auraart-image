@@ -1,4 +1,11 @@
-export function buildPromptTemplateUseHref(templateId: string) {
+import type { ApplicationMode } from "@/lib/db/types";
+
+export function buildPromptTemplateUseHref(templateId: string, mode: ApplicationMode = "generate") {
   const params = new URLSearchParams({ templateId });
-  return `/generate?${params.toString()}#studio-composer`;
+  return `/${mode === "edit" ? "edit" : "generate"}?${params.toString()}#studio-composer`;
+}
+
+export function buildApplicationExampleUseHref(exampleId: string, mode: ApplicationMode = "generate") {
+  const params = new URLSearchParams({ applicationExampleId: exampleId });
+  return `/${mode === "edit" ? "edit" : "generate"}?${params.toString()}#studio-composer`;
 }

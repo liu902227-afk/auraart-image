@@ -141,6 +141,14 @@ describe("Alipay payment provider", () => {
     expect(url.searchParams.get("method")).toBe("alipay.trade.wap.pay");
     expect(bizContent.product_code).toBe("QUICK_WAP_WAY");
     expect(bizContent.total_amount).toBe("50.00");
+    expect(url.searchParams.get("notify_url")).toBe("https://aura.example/api/payments/alipay/notify");
+    expect(url.searchParams.get("return_url")).toBe("https://aura.example/wallet?payment=alipay_return");
+    expect(order.metadata).toMatchObject({
+      payment_scene: "h5",
+      alipay_method: "alipay.trade.wap.pay",
+      alipay_product_code: "QUICK_WAP_WAY"
+    });
+    expect(verifyAlipayParams(Object.fromEntries(url.searchParams.entries()), appKeyPair.publicKey)).toBe(true);
   });
 
   it("builds sorted sign content without sign and with sign_type", () => {

@@ -4,6 +4,8 @@ export const dynamic = "force-dynamic";
 
 type EditPageProps = {
   searchParams?: Promise<{
+    templateId?: string | string[];
+    applicationExampleId?: string | string[];
     prompt?: string | string[];
     intent?: string | string[];
     jobId?: string | string[];

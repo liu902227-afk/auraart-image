@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { AppShell } from "@/components/app-shell";
 import { EmptyState } from "@/components/empty-state";
+import { PaymentReturnNotice } from "@/components/payment-return-notice";
 import { RechargeForm } from "@/components/recharge-form";
 import { listGenerationModels } from "@/lib/db/models";
 import { listWalletLedgerByUserPage } from "@/lib/db/users";
@@ -45,13 +46,6 @@ function buildWalletPageHref(page: number, filters: { model: string; startDate: 
   return query ? `/wallet?${query}` : "/wallet";
 }
 
-const valueRows = [
-  ["免费配置", "选择任务、填写提示词、查看预估费用", "新用户先判断工具是否能完成需求"],
-  ["标准生成", "按模型、清晰度、张数扣费，失败自动退款", "日常出图、轻量编辑、社媒配图"],
-  ["高清交付", "4K、批量、去水印、历史作品管理", "电商素材、自媒体封面、设计交付"],
-  ["商用说明", "保留提示词、扣费流水和作品记录", "团队协作和客户交付可追溯"]
-];
-
 export default async function WalletPage({ searchParams }: PageProps) {
   const params = (await searchParams) ?? {};
   const page = Math.max(1, Number(firstParam(params.page) ?? 1));
@@ -79,7 +73,6 @@ export default async function WalletPage({ searchParams }: PageProps) {
         <div>
           <p className="eyebrow">Wallet</p>
           <h1>余额与会员权益</h1>
-          <p>先把免费体验、标准扣费、高清交付和商用边界说清楚，再让用户决定是否充值。</p>
         </div>
         <div className="balance-badge wallet-total">
           <span>当前余额</span>
@@ -87,28 +80,9 @@ export default async function WalletPage({ searchParams }: PageProps) {
         </div>
       </div>
 
-      <section className="wallet-value-section" aria-label="权益说明">
-        <div className="section-heading">
-          <p className="eyebrow">Transparent Value</p>
-          <h2>每一笔费用解决什么问题</h2>
-          <p>不靠限时弹窗压迫用户，把可试用范围、扣费规则和高清权益摆在同一屏。</p>
-        </div>
-        <div className="wallet-value-grid">
-          {valueRows.map(([title, value, audience]) => (
-            <article className="wallet-value-card" key={title}>
-              <strong>{title}</strong>
-              <p>{value}</p>
-              <span>{audience}</span>
-            </article>
-          ))}
-        </div>
-      </section>
-
       {!configured ? <EmptyState title="等待环境配置" description={`缺少 ${missingEnv.join("、") || "后端配置"}，配置后可以查看余额流水。`} /> : null}
       {configured && !user ? <EmptyState title="请先登录" description="登录后可充值并查看自己的余额流水。" /> : null}
-      {user && payment === "alipay_return" ? (
-        <p className="form-message">支付结果以支付宝异步通知为准，余额可能稍后更新。</p>
-      ) : null}
+      {user && payment === "alipay_return" ? <PaymentReturnNotice balanceCents={profile?.balance_cents ?? 0} /> : null}
 
       {user ? (
         <div className="wallet-layout">

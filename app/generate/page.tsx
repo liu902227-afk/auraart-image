@@ -5,6 +5,7 @@ export const dynamic = "force-dynamic";
 type GeneratePageProps = {
   searchParams?: Promise<{
     templateId?: string | string[];
+    applicationExampleId?: string | string[];
     prompt?: string | string[];
     intent?: string | string[];
   }>;

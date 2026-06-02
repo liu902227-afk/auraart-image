@@ -4,18 +4,20 @@ import Link from "next/link";
 import { ArrowRight, Copy, Search, Tags, X } from "lucide-react";
 import { useMemo, useState } from "react";
 
-import type { PromptTemplate } from "@/lib/db/types";
-import { buildPromptTemplateUseHref } from "@/lib/prompt-template-links";
+import type { ApplicationMode, ApplicationPromptExample, PromptTemplate } from "@/lib/db/types";
+import { buildApplicationExampleUseHref, buildPromptTemplateUseHref } from "@/lib/prompt-template-links";
 
-function coverUrl(template: PromptTemplate) {
+type TemplateLibraryItem = PromptTemplate | ApplicationPromptExample;
+
+function coverUrl(template: TemplateLibraryItem) {
   return `${template.cover_url}?v=${encodeURIComponent(template.updated_at)}`;
 }
 
-function coverThumbnailUrl(template: PromptTemplate) {
+function coverThumbnailUrl(template: TemplateLibraryItem) {
   return `${template.cover_thumbnail_url ?? `${template.cover_url}?variant=thumbnail`}&v=${encodeURIComponent(template.updated_at)}`;
 }
 
-function matchesTemplate(template: PromptTemplate, query: string, category: string) {
+function matchesTemplate(template: TemplateLibraryItem, query: string, category: string) {
   const normalizedQuery = query.trim().toLowerCase();
   const categoryMatched = category === "全部" || template.category === category;
 
@@ -33,10 +35,18 @@ function matchesTemplate(template: PromptTemplate, query: string, category: stri
     .includes(normalizedQuery);
 }
 
-export function PromptTemplateLibrary({ templates }: { templates: PromptTemplate[] }) {
+export function PromptTemplateLibrary({
+  templates,
+  source = "prompt-template",
+  useMode = "generate"
+}: {
+  templates: TemplateLibraryItem[];
+  source?: "prompt-template" | "application-example";
+  useMode?: ApplicationMode;
+}) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("全部");
-  const [selectedTemplate, setSelectedTemplate] = useState<PromptTemplate | null>(null);
+  const [selectedTemplate, setSelectedTemplate] = useState<TemplateLibraryItem | null>(null);
   const [copiedId, setCopiedId] = useState("");
   const categories = useMemo(() => ["全部", ...Array.from(new Set(templates.map((template) => template.category)))], [templates]);
   const visibleTemplates = useMemo(
@@ -44,7 +54,7 @@ export function PromptTemplateLibrary({ templates }: { templates: PromptTemplate
     [templates, query, category]
   );
 
-  async function copyPrompt(template: PromptTemplate) {
+  async function copyPrompt(template: TemplateLibraryItem) {
     try {
       await navigator.clipboard.writeText(template.prompt);
       setCopiedId(template.id);
@@ -127,7 +137,12 @@ export function PromptTemplateLibrary({ templates }: { templates: PromptTemplate
                   <Copy size={16} aria-hidden="true" />
                   {copiedId === selectedTemplate.id ? "已复制" : "复制 Prompt"}
                 </button>
-                <Link className="primary-button compact-button" href={buildPromptTemplateUseHref(selectedTemplate.id)}>
+                <Link
+                  className="primary-button compact-button"
+                  href={source === "application-example"
+                    ? buildApplicationExampleUseHref(selectedTemplate.id, useMode)
+                    : buildPromptTemplateUseHref(selectedTemplate.id, useMode)}
+                >
                   套用案例
                   <ArrowRight size={16} aria-hidden="true" />
                 </Link>

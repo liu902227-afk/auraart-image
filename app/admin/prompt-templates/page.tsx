@@ -19,12 +19,12 @@ export default async function AdminPromptTemplatesPage() {
     <AppShell configured={configured} authConfigured={authConfigured} user={user}>
       <div className="workspace-header">
         <div>
-          <h1>前台 Prompt 管理</h1>
+          <h1>优秀示例管理</h1>
           <p>上传模板库封面图，维护分类、风格标签和可直接套用的大师级 Prompt。</p>
         </div>
       </div>
 
-      {!configured ? <EmptyState title="等待环境配置" description={`缺少 ${missingEnv.join("、") || "后端配置"}，配置后可以管理前台 Prompt。`} /> : null}
+      {!configured ? <EmptyState title="等待环境配置" description={`缺少 ${missingEnv.join("、") || "后端配置"}，配置后可以管理优秀示例。`} /> : null}
       {configured && !user?.isAdmin ? <EmptyState title="没有管理员权限" description="当前账户没有管理后台权限。" /> : null}
       {user?.isAdmin ? <AdminPromptTemplatesTable templates={templates} /> : null}
     </AppShell>

@@ -5,11 +5,13 @@ import { AppShell } from "@/components/app-shell";
 import { EmptyState } from "@/components/empty-state";
 import { GenerationForm } from "@/components/generation-form";
 import { GenerationGrid } from "@/components/generation-grid";
+import { findPublishedApplicationPromptExampleById } from "@/lib/db/application-prompt-examples";
 import { getLatestSuccessfulGenerationJobWithAssetByUser } from "@/lib/db/generations";
 import { listGenerationModels } from "@/lib/db/models";
 import { findPublishedPromptTemplateById } from "@/lib/db/prompt-templates";
 import { MAX_SAVED_WORKS } from "@/lib/generation-limits";
 import { getAppData } from "@/lib/page-data";
+import { attachSignedUrls } from "@/lib/storage";
 
 type CreationWorkspaceMode = "generate" | "edit";
 
@@ -17,6 +19,7 @@ type CreationWorkspaceProps = {
   mode: CreationWorkspaceMode;
   searchParams?: Promise<{
     templateId?: string | string[];
+    applicationExampleId?: string | string[];
     prompt?: string | string[];
     intent?: string | string[];
     jobId?: string | string[];
@@ -53,20 +56,26 @@ function safePromptParam(value?: string) {
 export async function CreationWorkspace({ mode, searchParams }: CreationWorkspaceProps) {
   const resolvedSearchParams = await searchParams;
   const templateId = firstParam(resolvedSearchParams?.templateId);
+  const applicationExampleId = firstParam(resolvedSearchParams?.applicationExampleId);
   const promptParam = safePromptParam(firstParam(resolvedSearchParams?.prompt));
   const intent = firstParam(resolvedSearchParams?.intent);
   const { configured, authConfigured, user, savedWorkCount, jobs, missingEnv } = await getAppData({
-    jobLimit: 6,
+    jobLimit: 0,
     ledgerLimit: 0,
     mediaType: "image"
   });
-  const [models, latestSuccessfulJob, selectedTemplate] = configured
+  const [models, latestSuccessfulJob, selectedPromptSource] = configured
     ? await Promise.all([
         listGenerationModels({ enabledOnly: true, modelType: "image" }),
-        user ? getLatestSuccessfulGenerationJobWithAssetByUser(user.id) : Promise.resolve(null),
-        user && templateId ? findPublishedPromptTemplateById(templateId) : Promise.resolve(null)
+        user ? getLatestSuccessfulGenerationJobWithAssetByUser(user.id, mode) : Promise.resolve(null),
+        user && applicationExampleId
+          ? findPublishedApplicationPromptExampleById(applicationExampleId)
+          : user && templateId
+            ? findPublishedPromptTemplateById(templateId)
+            : Promise.resolve(null)
       ])
     : [[], null, null];
+  const [latestSuccessfulJobWithUrls] = latestSuccessfulJob ? attachSignedUrls([latestSuccessfulJob]) : [null];
   const copy = pageCopy[mode];
   const isToolPage = mode === "generate" || mode === "edit";
 
@@ -112,10 +121,10 @@ export async function CreationWorkspace({ mode, searchParams }: CreationWorkspac
             requiresLogin={!user}
             models={models}
             savedWorkCount={savedWorkCount}
-            initialPrompt={selectedTemplate?.prompt ?? promptParam ?? (intent ? undefined : latestSuccessfulJob?.prompt)}
+            initialPrompt={selectedPromptSource?.prompt ?? promptParam ?? (intent ? undefined : latestSuccessfulJob?.prompt)}
             initialIntent={intent}
             lockedMode={mode}
-            recentJobs={jobs}
+            recentJobs={latestSuccessfulJobWithUrls ? [latestSuccessfulJobWithUrls] : []}
           />
         </section>
 

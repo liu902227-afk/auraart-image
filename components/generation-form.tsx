@@ -334,9 +334,11 @@ export function GenerationForm({
   const isEditTool = lockedMode === "edit";
   const isToolLayout = isGenerateTool || isEditTool;
   const resultFeedJobs = useMemo(() => {
-    const currentJob = job ? [job] : [];
-    const currentIds = new Set(currentJob.map((item) => item.id));
-    return [...currentJob, ...recentJobs.filter((item) => !currentIds.has(item.id))].slice(0, 8);
+    if (job) {
+      return [job];
+    }
+
+    return recentJobs.slice(0, 1);
   }, [job, recentJobs]);
 
   const replaceSourceImages = useCallback((nextImages: SourceImageItem[]) => {
@@ -1098,9 +1100,6 @@ export function GenerationForm({
                 <h2>生成结果</h2>
                 <p>{isEditTool ? "您的图片编辑结果会立即出现在这里" : "您的AI创作会立即出现在这里"}</p>
               </div>
-              <Link className="generator-tutorial-link" href="/templates">
-                新手视频教程
-              </Link>
             </div>
             {resultFeedJobs.length > 0 ? (
               <div className="generator-result-feed">

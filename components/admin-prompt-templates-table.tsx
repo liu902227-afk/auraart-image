@@ -16,7 +16,7 @@ type TemplateFormState = {
   isPublished: boolean;
 };
 
-type TemplateDialogState =
+export type TemplateDialogState =
   | { mode: "create"; template?: undefined }
   | { mode: "edit"; template: PromptTemplate }
   | null;
@@ -51,7 +51,7 @@ function appendTemplateFormData(formData: FormData, form: TemplateFormState, cov
   }
 }
 
-function TemplateModal({
+export function PromptTemplateModal({
   state,
   onClose
 }: {
@@ -381,7 +381,7 @@ export function AdminPromptTemplatesTable({ templates }: { templates: PromptTemp
         </table>
       </div>
 
-      {dialog ? <TemplateModal state={dialog} onClose={() => setDialog(null)} /> : null}
+      {dialog ? <PromptTemplateModal state={dialog} onClose={() => setDialog(null)} /> : null}
     </>
   );
 }

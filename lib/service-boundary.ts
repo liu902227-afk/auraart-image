@@ -10,7 +10,7 @@ const USER_API_PREFIXES = ["/api/auth/sign-up", "/api/generations", "/api/wallet
 const ADMIN_PAGE_PREFIXES = ["/admin"];
 const ADMIN_API_PREFIXES = ["/api/admin"];
 const SHARED_PAGE_PREFIXES = ["/login"];
-const SHARED_API_PREFIXES = ["/api/auth/sign-in", "/api/auth/sign-out", "/api/assets", "/api/prompt-templates"];
+const SHARED_API_PREFIXES = ["/api/auth/sign-in", "/api/auth/sign-out", "/api/assets", "/api/prompt-templates", "/api/application-examples"];
 
 export function normalizeAuraArtService(value?: string | null): AuraArtService {
   if (value === "admin") {

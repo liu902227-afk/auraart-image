@@ -37,6 +37,10 @@ export async function POST(request: Request) {
       return alipayTextResponse("success");
     }
 
+    if (order.status === "paid") {
+      return alipayTextResponse("success");
+    }
+
     await markRechargeOrderPaid({
       orderId: order.id,
       providerTradeId: result.providerTradeId,

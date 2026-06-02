@@ -23,6 +23,9 @@ export type OutputFormat = z.infer<typeof outputFormatSchema>;
 export const generationStatusSchema = z.enum(["queued", "running", "succeeded", "failed"]);
 export type GenerationStatus = z.infer<typeof generationStatusSchema>;
 
+export const applicationModeSchema = z.enum(["generate", "edit"]);
+export type ApplicationMode = z.infer<typeof applicationModeSchema>;
+
 export const promptTextSchema = z
   .string()
   .trim()
@@ -262,6 +265,27 @@ export const adminPromptTemplateSchema = z.object({
 });
 
 export type AdminPromptTemplateInput = z.infer<typeof adminPromptTemplateSchema>;
+
+export const adminApplicationPromptExampleSchema = adminPromptTemplateSchema;
+export type AdminApplicationPromptExampleInput = z.infer<typeof adminApplicationPromptExampleSchema>;
+
+export const adminApplicationSchema = z.object({
+  name: z.string().trim().min(1, "请填写应用名称").max(120, "应用名称不能超过 120 个字符"),
+  slug: z
+    .string()
+    .trim()
+    .toLowerCase()
+    .min(1, "请填写应用链接标识")
+    .max(80, "应用链接标识不能超过 80 个字符")
+    .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "应用链接标识只能包含小写字母、数字和短横线"),
+  description: z.string().trim().min(1, "请填写应用描述").max(500, "应用描述不能超过 500 个字符"),
+  iconKey: z.string().trim().min(1, "请选择应用图标").max(80),
+  mode: applicationModeSchema.default("generate"),
+  sortOrder: z.coerce.number().int("排序必须是整数").min(-9999).max(9999).default(0),
+  isPublished: formBooleanSchema.default(true)
+});
+
+export type AdminApplicationInput = z.infer<typeof adminApplicationSchema>;
 
 export const rechargeOrderStatusSchema = z.enum(["pending", "paid", "failed", "cancelled", "refunded"]);
 

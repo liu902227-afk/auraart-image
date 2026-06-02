@@ -2,7 +2,15 @@ import { describe, expect, it } from "vitest";
 
 import { estimatePriceCentsFromBase } from "@/lib/models";
 import { formatCnyFromCents, parseYuanAmountToCents } from "@/lib/money";
-import { adminChannelSchema, adminModelSchema, adminPromptTemplateSchema, parsePromptTemplateTags, rechargeBalanceSchema } from "@/lib/schema";
+import {
+  adminApplicationPromptExampleSchema,
+  adminApplicationSchema,
+  adminChannelSchema,
+  adminModelSchema,
+  adminPromptTemplateSchema,
+  parsePromptTemplateTags,
+  rechargeBalanceSchema
+} from "@/lib/schema";
 
 type ImagePricingMatrix = {
   low: Record<"1K" | "2K" | "4K", number>;
@@ -128,6 +136,23 @@ describe("admin console helpers", () => {
     expect(editPricing.high["4K"]).toBe(pricing.high["4K"]);
   });
 
+  it("validates admin applications", () => {
+    const parsed = adminApplicationSchema.parse({
+      name: "Demo App",
+      slug: "Demo-App",
+      description: "Demo application entry",
+      iconKey: "Sparkles",
+      mode: "edit",
+      sortOrder: "30",
+      isPublished: "true"
+    });
+
+    expect(parsed.slug).toBe("demo-app");
+    expect(parsed.mode).toBe("edit");
+    expect(parsed.sortOrder).toBe(30);
+    expect(parsed.isPublished).toBe(true);
+  });
+
   it("validates prompt templates and parses tags", () => {
     expect(parsePromptTemplateTags("电影感，产品摄影\n高级感")).toEqual(["电影感", "产品摄影", "高级感"]);
     expect(parsePromptTemplateTags("[\"电影感\",\"电影感\",\"海报\"]")).toEqual(["电影感", "海报"]);
@@ -145,5 +170,21 @@ describe("admin console helpers", () => {
     expect(parsed.tags).toEqual(["产品摄影", "高级感"]);
     expect(parsed.sortOrder).toBe(12);
     expect(parsed.isPublished).toBe(false);
+  });
+
+  it("validates application prompt examples separately from prompt templates", () => {
+    const parsed = adminApplicationPromptExampleSchema.parse({
+      title: "应用内示例",
+      category: "电商设计",
+      styleLabel: "清爽产品图",
+      tags: "产品，白底",
+      prompt: "白底商品主图，柔和自然光，产品居中，干净商业摄影",
+      sortOrder: "3",
+      isPublished: "true"
+    });
+
+    expect(parsed.category).toBe("电商设计");
+    expect(parsed.tags).toEqual(["产品", "白底"]);
+    expect(parsed.isPublished).toBe(true);
   });
 });

@@ -247,6 +247,34 @@ export async function uploadPromptTemplateCover(params: {
   };
 }
 
+export function getApplicationPromptExampleCoverStoragePath(exampleId: string, mimeType: string) {
+  return `application-examples/${exampleId}/cover.${extensionFromMimeType(mimeType)}`;
+}
+
+export async function uploadApplicationPromptExampleCover(params: {
+  exampleId: string;
+  file: File;
+}) {
+  if (!PROMPT_TEMPLATE_COVER_MIME_TYPES.has(params.file.type)) {
+    throw new Error("PROMPT_TEMPLATE_COVER_UNSUPPORTED_TYPE");
+  }
+
+  if (params.file.size <= 0 || params.file.size > PROMPT_TEMPLATE_COVER_MAX_BYTES) {
+    throw new Error("PROMPT_TEMPLATE_COVER_INVALID_SIZE");
+  }
+
+  const storagePath = getApplicationPromptExampleCoverStoragePath(params.exampleId, params.file.type);
+  const bytes = Buffer.from(await params.file.arrayBuffer());
+
+  await writeBufferToStorage(storagePath, bytes);
+  await writeThumbnailToStorage(bytes, getThumbnailStoragePath(storagePath));
+
+  return {
+    storagePath,
+    mimeType: params.file.type
+  };
+}
+
 export async function deleteStoredPromptTemplateCover(storagePath?: string | null) {
   if (!storagePath) {
     return;
@@ -282,6 +310,10 @@ export async function deleteStoredPromptTemplateCover(storagePath?: string | nul
       }
     }
   }
+}
+
+export async function deleteStoredApplicationPromptExampleCover(storagePath?: string | null) {
+  return deleteStoredPromptTemplateCover(storagePath);
 }
 
 function dedupeGenerationAssets(assets: GenerationAsset[]): GenerationAsset[] {

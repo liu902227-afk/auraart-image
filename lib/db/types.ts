@@ -1,5 +1,26 @@
 import type { GenerationStatus, MediaType } from "@/lib/schema";
 
+export type ApplicationMode = "generate" | "edit";
+
+export type ApplicationSummary = {
+  id: string;
+  slug: string;
+  name: string;
+  mode: ApplicationMode;
+};
+
+export type Application = ApplicationSummary & {
+  description: string;
+  icon_key: string;
+  sort_order: number;
+  is_published: boolean;
+  created_by_admin_id: string | null;
+  updated_by_admin_id: string | null;
+  created_at: string;
+  updated_at: string;
+  prompt_examples?: ApplicationPromptExample[];
+};
+
 export type Profile = {
   id: string;
   email: string;
@@ -63,6 +84,27 @@ export type GenerationAsset = {
 
 export type PromptTemplate = {
   id: string;
+  title: string;
+  category: string;
+  style_label: string;
+  tags: string[];
+  prompt: string;
+  cover_storage_path: string;
+  cover_mime_type: string;
+  sort_order: number;
+  is_published: boolean;
+  created_by_admin_id: string | null;
+  updated_by_admin_id: string | null;
+  created_at: string;
+  updated_at: string;
+  cover_url?: string | null;
+  cover_thumbnail_url?: string | null;
+};
+
+export type ApplicationPromptExample = {
+  id: string;
+  application_id: string;
+  application?: ApplicationSummary | null;
   title: string;
   category: string;
   style_label: string;

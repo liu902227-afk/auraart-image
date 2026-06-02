@@ -17,7 +17,7 @@ type NavItem = {
 const links: NavItem[] = [
   { href: "/edit", label: "图片编辑", icon: Wand2 },
   { href: "/generate", label: "图像生成", icon: Sparkles },
-  { href: "/templates", label: "应用场景（案例分享）", icon: BookOpen },
+  { href: "/templates", label: "优秀示例", icon: BookOpen },
   { href: "/apps", label: "全部应用", icon: Grid2X2 },
   { href: "/library", label: "作品库", icon: Library },
   { href: "/wallet", label: "余额充值", icon: WalletCards }
@@ -27,15 +27,16 @@ const mobileLinks: NavItem[] = [
   { href: "/generate", label: "生成", icon: Sparkles },
   { href: "/edit", label: "编辑", icon: Wand2 },
   { href: "/apps", label: "应用", icon: Grid2X2 },
-  { href: "/templates", label: "案例", icon: BookOpen },
-  { href: "/library", label: "作品", icon: Library }
+  { href: "/library", label: "作品", icon: Library },
+  { href: "/wallet", label: "充值", icon: WalletCards }
 ];
 
 const adminLinks: NavItem[] = [
   { href: "/admin/users", label: "用户管理", icon: Users },
   { href: "/admin/recharge-orders", label: "充值订单", icon: CreditCard },
   { href: "/admin/usage-logs", label: "使用日志", icon: Activity },
-  { href: "/admin/prompt-templates", label: "前台 Prompt 管理", icon: BookOpen },
+  { href: "/admin/apps", label: "应用管理", icon: Grid2X2 },
+  { href: "/admin/prompt-templates", label: "优秀示例管理", icon: BookOpen },
   { href: "/admin/models", label: "模型管理", icon: Cpu },
   { href: "/admin/channels", label: "渠道管理", icon: Router }
 ];
@@ -90,6 +91,12 @@ export function Navigation({ service = "user" }: { user: CurrentUser | null; ser
         <Link href={homePath} className="brand-link" aria-label="AuraArt 首页">
           <Logo />
         </Link>
+        {service === "user" ? (
+          <Link href="/wallet" className="mobile-recharge-link" aria-label="打开余额充值">
+            <CreditCard size={18} aria-hidden="true" />
+            <span>充值</span>
+          </Link>
+        ) : null}
       </header>
 
       <nav className="mobile-bottom-nav" aria-label="移动端主导航">

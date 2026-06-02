@@ -67,16 +67,19 @@ function mapPromptTemplate(row: PromptTemplateRow): PromptTemplate {
 }
 
 const promptTemplateSelect = `
-  select id, title, category, style_label, tags, prompt, cover_storage_path, cover_mime_type,
-         sort_order, is_published, created_by_admin_id, updated_by_admin_id, created_at, updated_at
+  select id, title, category, style_label, tags, prompt,
+         cover_storage_path, cover_mime_type, sort_order, is_published,
+         created_by_admin_id, updated_by_admin_id, created_at, updated_at
   from prompt_templates
 `;
 
-export async function listPromptTemplates(options?: { publishedOnly?: boolean }): Promise<PromptTemplate[]> {
-  const where = options?.publishedOnly ? "where is_published = true" : "";
+export async function listPromptTemplates(options?: {
+  publishedOnly?: boolean;
+}): Promise<PromptTemplate[]> {
+  const filters = options?.publishedOnly ? "where is_published = true" : "";
   const [rows] = await getPool().execute<PromptTemplateRow[]>(
     `${promptTemplateSelect}
-     ${where}
+     ${filters}
      order by sort_order asc, created_at desc`
   );
 

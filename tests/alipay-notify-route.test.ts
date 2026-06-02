@@ -120,6 +120,16 @@ describe("Alipay notify route", () => {
     expect(dbMocks.markRechargeOrderPaid).not.toHaveBeenCalled();
   });
 
+  it("acknowledges already-paid duplicate notifications without crediting again", async () => {
+    dbMocks.findRechargeOrderByProviderOrderId.mockResolvedValue({ id: "db-order-1", amount_cents: 1234, status: "paid" });
+
+    const response = await POST(createSignedNotifyRequest());
+
+    expect(response.status).toBe(200);
+    await expect(response.text()).resolves.toBe("success");
+    expect(dbMocks.markRechargeOrderPaid).not.toHaveBeenCalled();
+  });
+
   it("returns fail when the order amount does not match", async () => {
     dbMocks.findRechargeOrderByProviderOrderId.mockResolvedValue({ id: "db-order-1", amount_cents: 9999 });
 
